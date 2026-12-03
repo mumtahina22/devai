@@ -5,7 +5,8 @@ import { useAuth } from '../AuthContext';
 export default function Register() {
   const { register } = useAuth();
   const navigate = useNavigate();
-  const [form, setForm] = useState({ name: '', email: '', password: '' });
+  const [mode, setMode] = useState('create'); // create a workspace, or join one
+  const [form, setForm] = useState({ name: '', email: '', password: '', workspaceName: '', inviteCode: '' });
   const [error, setError] = useState('');
 
   const change = (e) => setForm({ ...form, [e.target.name]: e.target.value });
@@ -13,8 +14,10 @@ export default function Register() {
   async function submit(e) {
     e.preventDefault();
     setError('');
+    const { name, email, password, workspaceName, inviteCode } = form;
+    const body = mode === 'create' ? { name, email, password, workspaceName } : { name, email, password, inviteCode };
     try {
-      await register(form);
+      await register(body);
       navigate('/');
     } catch (err) {
       setError(err.message);
@@ -31,6 +34,24 @@ export default function Register() {
         <input name="email" type="email" value={form.email} onChange={change} required />
         <label>Password</label>
         <input name="password" type="password" minLength={6} value={form.password} onChange={change} required />
+
+        <label>I want to</label>
+        <select value={mode} onChange={(e) => setMode(e.target.value)}>
+          <option value="create">Create a new workspace</option>
+          <option value="join">Join a workspace with an invite code</option>
+        </select>
+        {mode === 'create' ? (
+          <>
+            <label>Workspace name</label>
+            <input name="workspaceName" value={form.workspaceName} onChange={change} required />
+          </>
+        ) : (
+          <>
+            <label>Invite code</label>
+            <input name="inviteCode" value={form.inviteCode} onChange={change} required />
+          </>
+        )}
+
         {error && <p className="error">{error}</p>}
         <p><button className="btn primary" type="submit">Create account</button></p>
         <p className="muted small">Already registered? <Link to="/login">Log in</Link></p>
