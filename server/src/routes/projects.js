@@ -1,4 +1,5 @@
 const express = require('express');
+const Task = require('../models/Task');
 const Project = require('../models/Project');
 const User = require('../models/User');
 const { protect, allow } = require('../middleware/auth');
@@ -71,7 +72,7 @@ router.patch('/:id', allow('admin', 'manager'), async (req, res) => {
 // DELETE /api/projects/:id  (admin)
 router.delete('/:id', allow('admin'), async (req, res) => {
   const project = await findProject(req);
-  // CASCADE (tasks are deleted here from v0.4)
+  await Task.deleteMany({ project: project._id });
   await project.deleteOne();
   res.json({ message: 'Project deleted' });
 });

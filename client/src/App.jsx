@@ -7,6 +7,8 @@ import Home from './pages/Home';
 import Projects from './pages/Projects';
 import ProjectDetail from './pages/ProjectDetail';
 import Team from './pages/Team';
+import TaskDetail from './pages/TaskDetail';
+import MyTasks from './pages/MyTasks';
 
 export default function App() {
   return (
@@ -18,6 +20,8 @@ export default function App() {
         <Route path="/projects" element={<Projects />} />
         <Route path="/projects/:id" element={<ProjectDetail />} />
         <Route path="/team" element={<Team />} />
+        <Route path="/tasks/:id" element={<TaskDetail />} />
+        <Route path="/my-tasks" element={<MyTasks />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

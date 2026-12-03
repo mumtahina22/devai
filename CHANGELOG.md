@@ -20,3 +20,11 @@
 - Workspace isolation: every query filters by `req.user.workspace`
 - Team page with invite code and admin-only role changes
 - Only admins/managers can create or edit projects; only admins can delete
+
+## v0.4 Tasks and Bugs
+- Tasks and bugs in one model (`type`), numbered per project: DEV-1, DEV-2 (atomic `$inc` counter)
+- Priority, severity, status, assignee, due date, acceptance criteria
+- Permissions: managers/admins edit everything, developers only change the status of their own tasks
+- Comments and an automatic activity log for every change
+- Filters on the list (`/api/tasks?projectId=&status=&type=&assignee=me`)
+- React: project task list + create form, task detail page, My tasks page
