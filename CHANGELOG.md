@@ -28,3 +28,10 @@
 - Comments and an automatic activity log for every change
 - Filters on the list (`/api/tasks?projectId=&status=&type=&assignee=me`)
 - React: project task list + create form, task detail page, My tasks page
+
+## v1.0 Core Release
+- Drag-and-drop Kanban board (native HTML5 drag events) with optimistic updates
+- Dashboard: aggregation pipelines for status, priority, developer workload and a 7-day chart
+- Issue tracker page with severity and status filters
+- Responsive layout (sidebar collapses on phones)
+- This is the first version you could submit on its own
