@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api } from '../api';
 import { useAuth } from '../AuthContext';
 import Badge from '../components/Badge';
+import Kanban from '../components/Kanban';
 import { PRIORITIES, SEVERITIES, STATUSES, fmtDate, isOverdue } from '../utils';
 
 const emptyTask = { title: '', description: '', type: 'task', priority: 'medium', severity: 'medium', assignee: '', dueDate: '' };
@@ -20,6 +21,7 @@ export default function ProjectDetail() {
   const [showForm, setShowForm] = useState(false);
   const [form, setForm] = useState(emptyTask);
   const [error, setError] = useState('');
+  const [view, setView] = useState('board'); // 'board' or 'list'
 
   function loadTasks() {
     const params = new URLSearchParams({ projectId: id });
@@ -42,6 +44,12 @@ export default function ProjectDetail() {
       setShowForm(false);
       loadTasks();
     } catch (err) { setError(err.message); }
+  }
+  // Called when a card is dropped in another column
+  async function moveTask(task, status) {
+    setTasks((all) => all.map((t) => (t._id === task._id ? { ...t, status } : t))); // update the screen first
+    try { await api('/tasks/' + task._id, { method: 'PATCH', body: { status } }); }
+    catch (err) { setError(err.message); loadTasks(); } // undo if the server said no
   }
   async function setStatus(status) { setProject(await api('/projects/' + id, { method: 'PATCH', body: { status } })); }
   async function remove() {
@@ -96,9 +104,10 @@ export default function ProjectDetail() {
         <select value={filters.type} onChange={(e) => setFilters({ ...filters, type: e.target.value })}>
           <option value="">Tasks and bugs</option><option value="task">Tasks</option><option value="bug">Bugs</option>
         </select>
+        <button className="btn" onClick={() => setView(view === 'board' ? 'list' : 'board')}>{view === 'board' ? 'Show list' : 'Show board'}</button>
       </div>
 
-      {tasks.length === 0 ? <div className="card empty">No tasks match. Create one with "New task or bug".</div> : (
+      {view === 'board' ? <Kanban tasks={tasks} onMove={moveTask} /> : tasks.length === 0 ? <div className="card empty">No tasks match. Create one with "New task or bug".</div> : (
         <div className="table-wrap">
           <table className="table">
             <thead><tr><th>Key</th><th>Title</th><th>Type</th><th>Priority</th><th>Status</th><th>Assignee</th><th>Due</th></tr></thead>

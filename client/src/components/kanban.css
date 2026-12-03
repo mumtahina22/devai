@@ -1,0 +1,7 @@
+.board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; align-items: start; }
+.column { background: #eceff4; border-radius: var(--radius); padding: .8rem; min-height: 180px; border: 2px dashed transparent; }
+.column.over { border-color: var(--accent); background: #e1eff0; }
+.column h3 { margin-bottom: .6rem; }
+.kcard { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: .6rem .7rem; margin-bottom: .6rem; cursor: grab; display: grid; gap: .3rem; }
+.kcard:active { cursor: grabbing; }
+@media (max-width: 800px) { .board { grid-template-columns: 1fr; } }
