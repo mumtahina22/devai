@@ -1,23 +1,25 @@
-import { useEffect, useState } from 'react';
-import { api } from './api';
+import { Navigate, Route, Routes } from 'react-router-dom';
+import ProtectedRoute from './components/ProtectedRoute';
+import Layout from './components/Layout';
+import Login from './pages/Login';
+import Register from './pages/Register';
+import Home from './pages/Home';
+import Projects from './pages/Projects';
+import ProjectDetail from './pages/ProjectDetail';
+import Team from './pages/Team';
 
 export default function App() {
-  const [health, setHealth] = useState(null);
-  const [error, setError] = useState('');
-
-  useEffect(() => {
-    api('/health').then(setHealth).catch((e) => setError(e.message));
-  }, []);
-
   return (
-    <div className="auth">
-      <div className="card narrow">
-        <h1>DevAI</h1>
-        <p className="muted">From client requirements to production-ready software.</p>
-        {health && <p><span className="badge done">API {health.status}</span> <span className="badge">Database {health.database}</span></p>}
-        {error && <p className="error">Cannot reach the API: {error}</p>}
-        {!health && !error && <p className="muted">Checking the API...</p>}
-      </div>
-    </div>
+    <Routes>
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+      <Route element={<ProtectedRoute><Layout /></ProtectedRoute>}>
+        <Route path="/" element={<Home />} />
+        <Route path="/projects" element={<Projects />} />
+        <Route path="/projects/:id" element={<ProjectDetail />} />
+        <Route path="/team" element={<Team />} />
+      </Route>
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
   );
 }
