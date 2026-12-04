@@ -50,3 +50,8 @@
 - Duplicate deliveries are harmless (unique index + upsert)
 - Task-to-code traceability: `DEV-24` in a commit message, PR title or branch name links it to that task
 - New "Code activity" card on every task, and a GitHub activity page
+
+## v1.3 AI Progress Report
+- One click writes a weekly report for a project from real data: task counts, completed work, overdue items, open bugs, commits and merged PRs
+- The AI is told to use only the supplied data; with no API key a template report is produced
+- Reports are stored and listed per project
