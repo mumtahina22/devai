@@ -4,5 +4,6 @@ export const nav = [
   { to: '/projects', label: 'Projects' },
   { to: '/my-tasks', label: 'My tasks' },
   { to: '/issues', label: 'Issue tracker' },
+  { to: '/ai-planner', label: 'AI planner' },
   { to: '/team', label: 'Team' },
 ];

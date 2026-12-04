@@ -35,3 +35,10 @@
 - Issue tracker page with severity and status filters
 - Responsive layout (sidebar collapses on phones)
 - This is the first version you could submit on its own
+
+## v1.1 AI Planner
+- Paste client requirements, get tasks with descriptions, priorities and acceptance criteria
+- Nothing is saved until a manager reviews, edits and approves
+- AI output is validated on the server (never trusted), twice: when generated and when approved
+- Handles missing key (demo mode), rate limits (429), errors (502) and a 25 second timeout
+- All AI code is in `services/ai.js`. Add `GEMINI_API_KEY` to `server/.env` to use real AI
