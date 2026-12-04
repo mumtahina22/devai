@@ -6,9 +6,9 @@ async function askAI(prompt, { json = false } = {}) {
   const key = process.env.GEMINI_API_KEY;
   if (!key) return null;
 
-  const model = process.env.GEMINI_MODEL || 'gemini-2.0-flash';
+  const model = process.env.GEMINI_MODEL || 'gemini-3.8-flash-lite';
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 25000); // never wait more than 25 seconds
+  const timer = setTimeout(() => controller.abort(), 120000); // never wait more than 25 seconds
 
   try {
     const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {

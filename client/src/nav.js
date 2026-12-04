@@ -6,5 +6,6 @@ export const nav = [
   { to: '/issues', label: 'Issue tracker' },
   { to: '/github', label: 'GitHub activity' },
   { to: '/ai-planner', label: 'AI planner' },
+  { to: '/reports', label: 'Reports' },
   { to: '/team', label: 'Team' },
 ];
