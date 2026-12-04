@@ -55,3 +55,11 @@
 - One click writes a weekly report for a project from real data: task counts, completed work, overdue items, open bugs, commits and merged PRs
 - The AI is told to use only the supplied data; with no API key a template report is produced
 - Reports are stored and listed per project
+
+## v2.0 Submission Release
+- Automated tests (auth, roles, workspace isolation, task rules, webhook security) with `node --test` and an in-memory MongoDB
+- GitHub Actions CI: server tests and client build on every push
+- Swagger UI at `/api/docs`
+- Rate limiting on login and register
+- `npm run seed` creates a realistic demo workspace with 4 users, 2 projects, 16 tasks, comments, GitHub activity and a report
+- Full portfolio README, demo script, submission checklist, application message and interview Q&A in `docs/`
