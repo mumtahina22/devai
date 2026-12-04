@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api } from '../api';
 import { useAuth } from '../AuthContext';
 import Badge from '../components/Badge';
+import GitTimeline from '../components/GitTimeline';
 import { PRIORITIES, STATUSES, fmtDate, timeAgo } from '../utils';
 
 export default function TaskDetail() {
@@ -75,7 +76,7 @@ export default function TaskDetail() {
             )}
           </div>
 
-          {/* GITHUB_ACTIVITY */}
+          <GitTimeline projectId={task.project._id} taskKey={task.key} />
 
           <div className="card">
             <h2>Comments</h2>

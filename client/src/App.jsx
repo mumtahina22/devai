@@ -5,6 +5,8 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
 import Issues from './pages/Issues';
+import AIPlanner from './pages/AIPlanner';
+import GitHub from './pages/GitHub';
 import Projects from './pages/Projects';
 import ProjectDetail from './pages/ProjectDetail';
 import Team from './pages/Team';
@@ -19,6 +21,8 @@ export default function App() {
       <Route element={<ProtectedRoute><Layout /></ProtectedRoute>}>
         <Route path="/" element={<Dashboard />} />
         <Route path="/issues" element={<Issues />} />
+        <Route path="/ai-planner" element={<AIPlanner />} />
+        <Route path="/github" element={<GitHub />} />
         <Route path="/projects" element={<Projects />} />
         <Route path="/projects/:id" element={<ProjectDetail />} />
         <Route path="/team" element={<Team />} />
